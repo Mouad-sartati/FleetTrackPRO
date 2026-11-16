@@ -1,0 +1,131 @@
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #141e30, #243b55);
+}
+
+/* Form container */
+.register-form {
+    width: 100%;
+    max-width: 430px;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* Heading */
+.register-form h2 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #172033;
+    margin-bottom: 8px;
+}
+
+.form-subtitle {
+    color: #8a94a6;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* Input groups */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #344054;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #e0e4eb;
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+    color: #172033;
+    background: #f9fafc;
+    transition: all 0.3s ease;
+}
+
+.form-group input::placeholder {
+    color: #aab2c0;
+}
+
+.form-group input:focus {
+    border-color: #6366f1;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+/* Submit button */
+.register-form button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.register-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+}
+
+.register-form button:active {
+    transform: scale(0.98);
+}
+
+/* Footer */
+.form-footer {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 13px;
+    color: #8a94a6;
+}
+
+.form-footer a {
+    color: #6366f1;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.form-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .register-form {
+        padding: 28px 22px;
+    }
+
+    .register-form h2 {
+        font-size: 24px;
+    }
+}
