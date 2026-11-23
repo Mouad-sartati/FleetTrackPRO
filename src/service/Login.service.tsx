@@ -14,16 +14,19 @@ const response = await fetch('http://localhost:3000/api/auth/Login',{
 
 const result = await response.json();
 
-console.log("FULL RESPONSE:", result);
-console.log("TOKEN:", result.token);
-console.log("TOKEN TYPE:", typeof result.token);
 
 if (typeof result.token !== "string") {
-  throw new Error("Token is missing from backend response");
+  throw new Error(result.message);
 }
 
 const decoded = jwtDecode(result.token);
 console.log("Decoded:", decoded);
+ localStorage.setItem("token", result.token);
 
+  // Store role
+  localStorage.setItem("role", decoded.role);
+
+  console.log("Token:", result.token);
+  console.log("Role:", decoded.role);
 return result;
 }

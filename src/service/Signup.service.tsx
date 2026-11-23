@@ -1,14 +1,40 @@
-import type { User } from "../components/Signup";
 
-export async function SignupService(userdata:User){
-const respone = await fetch('http://localhost:3000/api/auth/signup',{
-    method :"POST",
-    body:JSON.stringify({data:userdata}),
-    headers: {
-    "Content-Type": "application/json"
+import { jwtDecode } from "jwt-decode";
+import type { logindata } from "../components/Login";
+
+interface TokenPayload {
+    id: string;
+    role: string;
 }
-})
 
-const resulta = await respone.json()
-return resulta
+export async function LoginService(logindata: logindata) {
+
+    const response = await fetch(
+        "http://localhost:3000/api/auth/Login",
+        {
+            method: "POST",
+            body: JSON.stringify(logindata),
+            headers: {
+                "Content-Type": "application/json"
+            }
+        }
+    );
+
+    const result = await response.json();
+
+    console.log("Backend response:", result);
+
+    if (!response.ok) {
+        throw new Error(result.message || "Login failed");
+    }
+
+    if (typeof result.token !== "string") {
+        throw new Error("Token is missing from backend response");
+    }
+
+    const decoded = jwtDecode<TokenPayload>(result.token);
+
+    console.log("Decoded:", decoded);
+
+    return result;
 }
