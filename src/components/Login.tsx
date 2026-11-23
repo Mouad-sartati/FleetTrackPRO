@@ -1,77 +1,84 @@
-import { useState } from "react"
+import { useState } from "react";
 import { validateLogin } from "../validation/ValidionSignup";
 import { LoginService } from "../service/Login.service";
-import "../style/login.css"
-import { jwtDecode } from "jwt-decode";
-interface TokenPayload {
-    id: string;
-    role: string;
-}
-export interface logindata {
-    email: string;
-    password: string;
+import { useNavigate } from "react-router-dom";
+import "../style/login.css";
 
-}
+
 
 export default function Login() {
-    const [email, setEmail] = useState('')
-    const [password, setPassword] = useState('')
+    const navigate = useNavigate();
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
+
     async function handSumbit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
+        setError("");
 
-        const data: { email: string, password: string } = {
-            email: email,
-            password: password
-        }
-        const resulta = validateLogin(data)
-        if (resulta.valid) {
-            const respone = await LoginService(resulta.data)
-            
-           
+        const data = { email, password };
+        const resulta = validateLogin(data);
 
-        } else {
-            console.log(resulta)
+        if (!resulta.valid) {
+            setError(resulta.message);
+            return;
         }
 
-        
+        try {
+            setLoading(true);
+
+            const response = await LoginService(resulta.data);
+
+            console.log("Login response:", response);
+
+             navigate("/dashboard");
+
+        } catch (err) {
+            setError(
+                err instanceof Error
+                    ? err.message
+                    : "Something went wrong"
+            );
+        } finally {
+            setLoading(false);
+        }
     }
+
     return (
-            
-<div className="login-container">
-    <form className="login-form" onSubmit={handSumbit}>
-        <h2>Welcome Back 👋</h2>
-        <p className="subtitle">Login to your account</p>
+        <div className="login-container">
+            <form className="login-form" onSubmit={handSumbit}>
+                <h2>Welcome Back 👋</h2>
+                <p className="subtitle">Login to your account</p>
 
-        <div className="form-group">
-            <label htmlFor="email">Email Address</label>
-            <input
-                id="email"
-                type="email"
-                name="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="example@gmail.com"
-            />
+                {error && <p className="error">{error}</p>}
+
+                <div className="form-group">
+                    <label htmlFor="email">Email Address</label>
+                    <input
+                        id="email"
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="example@gmail.com"
+                    />
+                </div>
+
+                <div className="form-group">
+                    <label htmlFor="password">Password</label>
+                    <input
+                        id="password"
+                        type="password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        placeholder="Enter your password"
+                    />
+                </div>
+
+                <button type="submit" disabled={loading}>
+                    {loading ? "Logging in..." : "Login →"}
+                </button>
+            </form>
         </div>
-
-        <div className="form-group">
-            <label htmlFor="password">Password</label>
-            <input
-                id="password"
-                type="password"
-                name="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter your password"
-            />
-        </div>
-
-        <button type="submit">Login →</button>
-
-        <p className="login-footer">
-            Don't have an account? <a href="#">Sign up</a>
-        </p>
-    </form>
-</div>
-
-        )}
+    );
+}

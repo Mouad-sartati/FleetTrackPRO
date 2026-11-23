@@ -1,19 +1,17 @@
-
-import { useState } from 'react'
-import Signup from './components/Signup'
-
-import Login from './components/Login'
+import { Routes, Route } from "react-router-dom";
+import Login from "./components/Login";
+import { DashboardAdmin } from "./components/dashboard/DashboardAdmin";
+import RouteAdmin from "./ProtectedRoute/RouteAdmin";
 
 function App() {
-  
   return (
-    <div>
-      <Signup/>
-      <Login/>
-     
-    </div>
-    
-  )
+    <Routes>
+      <Route path="/" element={<Login />} />
+      <Route element={<RouteAdmin/>}>
+      <Route path="/dashboard" element={<DashboardAdmin />} />
+      </Route>
+    </Routes>
+  );
 }
 
-export default App
+export default App;
