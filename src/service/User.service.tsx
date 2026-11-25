@@ -1,7 +1,7 @@
 
 import type { User, UserFormData } from "../types/user";
 
-const API_URL = "http://localhost:3000/api/users";
+const API_URL = "http://localhost:3000/api/v1/users";
 
 function getHeaders() {
     const token = localStorage.getItem("token");
@@ -33,7 +33,16 @@ export async function getAllUsers(): Promise<User[]> {
         ? result
         : result.users ?? result.data?.users ?? result.data ?? [];
 }
+export async function findUsebyID(id: string) {
+    const response = await fetch(`${API_URL}/${id}`, {
+        method: "GET",
+        headers: getHeaders(),
+    });
 
+    return handleResponse(response)
+
+
+}
 export async function createUser(data: UserFormData) {
     const response = await fetch(API_URL, {
         method: "POST",
