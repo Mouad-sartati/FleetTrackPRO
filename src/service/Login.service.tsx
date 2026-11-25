@@ -3,7 +3,7 @@ import type { logindata } from "../components/Login"
 
 export async function LoginService(logindata:logindata
 ){
-const response = await fetch('http://localhost:3000/api/auth/Login',{
+const response = await fetch('http://localhost:3000/api/v1/auth/Login',{
     method :"POST",
     body:JSON.stringify({data:logindata}),
     headers: {

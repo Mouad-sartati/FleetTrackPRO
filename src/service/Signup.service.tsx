@@ -10,7 +10,7 @@ interface TokenPayload {
 export async function LoginService(logindata: logindata) {
 
     const response = await fetch(
-        "http://localhost:3000/api/auth/Login",
+        "http://localhost:3000/api/v1/auth/singup",
         {
             method: "POST",
             body: JSON.stringify(logindata),
