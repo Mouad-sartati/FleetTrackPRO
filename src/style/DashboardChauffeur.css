@@ -1,0 +1,201 @@
+
+/* ================================
+   CHAUFFEUR DASHBOARD
+================================ */
+
+.chauffeur-dashboard {
+    min-height: 100vh;
+    padding: 40px;
+    background: #f4f6fb;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    color: #172033;
+}
+
+/* Header */
+
+.chauffeur-dashboard h1 {
+    font-size: 30px;
+    font-weight: 750;
+    color: #172554;
+    margin-bottom: 10px;
+    letter-spacing: -0.8px;
+}
+
+.chauffeur-dashboard h2 {
+    font-size: 21px;
+    font-weight: 650;
+    color: #334155;
+    margin: 30px 0 22px;
+}
+
+/* Missions Grid */
+
+.missions-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+/* Mission Card */
+
+.mission-card {
+    background: #ffffff;
+    border: 1px solid #e5eaf2;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.mission-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: #2563eb;
+}
+
+.mission-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09);
+}
+
+/* Route Title */
+
+.mission-card h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin: 0 0 22px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid #edf0f5;
+    line-height: 1.5;
+}
+
+/* Mission Information */
+
+.mission-card p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #64748b;
+    margin: 15px 0;
+    line-height: 1.6;
+}
+
+.mission-card p strong {
+    min-width: 90px;
+    color: #334155;
+    font-weight: 650;
+}
+
+/* Status Section */
+
+.mission-status {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #edf0f5;
+}
+
+.mission-status label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.mission-status select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dbe3ef;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.mission-status select:focus {
+    border-color: #2563eb;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.mission-status select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.mission-status span {
+    font-size: 12px;
+    color: #2563eb;
+    font-weight: 600;
+}
+
+/* Loading & Error */
+
+.chauffeur-dashboard > p {
+    padding: 18px;
+    color: #64748b;
+    font-size: 15px;
+    background: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #e5eaf2;
+}
+
+/* Empty State */
+
+.missions-list:empty {
+    display: none;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .chauffeur-dashboard {
+        padding: 25px 18px;
+    }
+
+    .chauffeur-dashboard h1 {
+        font-size: 25px;
+    }
+
+    .chauffeur-dashboard h2 {
+        font-size: 19px;
+    }
+
+    .missions-list {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .mission-card {
+        padding: 21px;
+    }
+}
+
+@media (max-width: 400px) {
+    .chauffeur-dashboard {
+        padding: 18px 12px;
+    }
+
+    .mission-card p {
+        font-size: 13px;
+    }
+
+    .mission-card p strong {
+        min-width: 78px;
+    }
+}
