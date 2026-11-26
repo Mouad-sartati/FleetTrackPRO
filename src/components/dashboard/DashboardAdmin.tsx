@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import CamionList from "./CamionList";
 import { getAllCamions } from "../../service/CamionService";
 import type { camions } from "../../types/Camion";
+import { logout } from "../../service/logout.service";
 
 export function DashboardAdmin() {
   const [camions, setCamions] = useState<camions[]>([]);
@@ -36,6 +37,12 @@ export function DashboardAdmin() {
 
         <button onClick={() => navigate("/dashboard/users/create")}>
           + Create User
+        </button>
+        <button
+            className="logout-btn"
+            onClick={logout}
+        >
+            Logout
         </button>
       </header>
 
