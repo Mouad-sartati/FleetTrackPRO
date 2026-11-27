@@ -1,0 +1,126 @@
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+/* Sidebar */
+
+.app-sidebar {
+  width: 250px;
+  min-width: 250px;
+  min-height: 100vh;
+  padding: 25px 20px;
+  background: #172033;
+  color: white;
+
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.sidebar-brand h2 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.sidebar-brand p {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar-nav a {
+  padding: 12px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #cbd5e1;
+  transition: 0.2s;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+  background: #334155;
+  color: white;
+}
+
+/* Logout */
+
+.sidebar-logout {
+  margin-top: auto;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #dc2626;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.sidebar-logout:hover {
+  background: #b91c1c;
+}
+
+/* Main */
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.app-header {
+  height: 75px;
+  padding: 0 30px;
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-header h3 {
+  font-size: 18px;
+  color: #172033;
+}
+
+.app-header span {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.app-content {
+  padding: 30px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .app-sidebar {
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+  }
+
+  .sidebar-logout {
+    margin-top: 0;
+  }
+
+  .app-content {
+    padding: 15px;
+  }
+
+  .app-header {
+    padding: 0 15px;
+  }
+}
