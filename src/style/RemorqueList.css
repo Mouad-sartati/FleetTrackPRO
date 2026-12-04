@@ -1,0 +1,156 @@
+
+/* ================================
+   REMORQUES PAGE
+================================ */
+
+.remorques-page {
+    width: 100%;
+    padding: 25px;
+    color: #1e293b;
+}
+
+/* Header */
+
+.remorques-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.remorques-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 6px;
+}
+
+.remorques-header p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Table container */
+
+.remorques-table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+/* Table */
+
+.remorques-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.remorques-table thead {
+    background: #f8fafc;
+}
+
+.remorques-table th {
+    padding: 16px 20px;
+    text-align: left;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.remorques-table td {
+    padding: 17px 20px;
+    font-size: 14px;
+    color: #334155;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.remorques-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.remorques-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.remorques-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Matricule */
+
+.remorque-matricule {
+    font-weight: 600;
+    color: #0f172a !important;
+}
+
+/* Status */
+
+.remorque-status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.remorque-status.available {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.remorque-status.maintenance {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.remorque-status.on_tragect {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+/* Empty state */
+
+.remorques-empty {
+    text-align: center;
+    padding: 35px !important;
+    color: #94a3b8 !important;
+}
+
+/* Loading and error */
+
+.remorques-loading,
+.remorques-error {
+    padding: 25px;
+    font-size: 14px;
+}
+
+.remorques-error {
+    color: #dc2626;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .remorques-page {
+        padding: 15px;
+    }
+
+    .remorques-header h1 {
+        font-size: 23px;
+    }
+
+    .remorques-table th,
+    .remorques-table td {
+        padding: 13px;
+    }
+}
