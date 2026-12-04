@@ -1,7 +1,13 @@
-export interface Camion {
-    _id: string;
-    modele: string;
-    matricule: number;
-    kilometrage: number;
-    status: string;
+
+export type VehicleStatus =
+  | "disponible"
+  | "en_maintenance"
+  | "indisponible";
+
+export interface Remorque {
+  _id: string;
+  type: string;
+  matricule: number;
+  chargeMax: number;
+  status: VehicleStatus;
 }

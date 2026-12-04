@@ -1,8 +1,8 @@
 import { useParams } from "react-router-dom";
 
-const API_URL ="http://localhost:3000/api/v1/missions"
+const API_URL = "http://localhost:3000/api/v1/missions"
 
-    function getHeaders() {
+function getHeaders() {
     const token = localStorage.getItem("token");
 
     return {
@@ -20,13 +20,13 @@ async function handleResponse(response: Response) {
 
     return result;
 }
-export async function  gitMyMission() {
-   
- const respone =  await fetch(API_URL,{
-    method:"GET",
-    headers:getHeaders(),
-  
- })   
+export async function gitMyMission() {
 
- return handleResponse(respone) 
+    const respone = await fetch(API_URL, {
+        method: "GET",
+        headers: getHeaders(),
+
+    })
+
+    return handleResponse(respone)
 }
