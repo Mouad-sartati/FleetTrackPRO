@@ -23,7 +23,6 @@ const decoded = jwtDecode(result.token);
 console.log("Decoded:", decoded);
  localStorage.setItem("token", result.token);
 
-  // Store role
   localStorage.setItem("role", decoded.role);
 
   console.log("Token:", result.token);
