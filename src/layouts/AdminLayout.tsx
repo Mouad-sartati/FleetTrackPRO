@@ -25,6 +25,9 @@ export default function AdminLayout() {
           <NavLink to="/dashboard/camions">
             Camions
           </NavLink>
+          <NavLink to="/dashboard/remorques">
+            Remorque
+          </NavLink>
         </nav>
 
         <button

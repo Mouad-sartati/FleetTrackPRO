@@ -1,53 +1,32 @@
 
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import "../../style/admin-pages.css";
 
-import CamionList from "./CamionList";
-
-import { getAllCamions } from "../../service/CamionService";
-import type { camions } from "../../types/Camion";
-
-import "../../style/dashboard.css";
-
-export function DashboardAdmin() {
-  const [camions, setCamions] = useState<camions[]>([]);
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    let active = true;
-
-    async function fetchCamions() {
-      try {
-        const data = await getAllCamions();
-
-        if (active) {
-          setCamions(data.data);
-        }
-      } catch (error) {
-        console.error("Failed to load camions:", error);
-      }
-    }
-
-    fetchCamions();
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
+export default function DashboardAdmin() {
   return (
-    <div className="dashboard">
-      <header className="dashboard-header">
-        <h1>Admin Dashboard</h1>
-      </header>
+    <div className="admin-page">
+      <div className="admin-page-heading">
+        <div>
+          <h1>Dashboard mouad</h1>
+          <p>Welcome to FleetTrackPRO administration</p>
+        </div>
+      </div>
 
-      <CamionList camions={camions} />
+      <div className="admin-sections-grid">
+        <Link to="/dashboard/users" className="admin-section-card">
+          <div className="section-icon">👥</div>
+          <h2>Utilisateurs</h2>
+          <p>Manage system users and their accounts.</p>
+          <span>Manage users →</span>
+        </Link>
 
-      <button
-        onClick={() => navigate("/dashboard/camion/create")}
-      >
-        + Create Camion
-      </button>
+        <Link to="/dashboard/camions" className="admin-section-card">
+          <div className="section-icon">🚛</div>
+          <h2>Camions</h2>
+          <p>View and manage your fleet of trucks.</p>
+          <span>Manage trucks →</span>
+        </Link>
+      </div>
     </div>
   );
 }
