@@ -31,13 +31,13 @@ export default function Login() {
             const response = await LoginService(resulta.data);
 
             console.log("Login response:", response);
-            if(response.user.role == "chauffeur"){
-navigate("/dashboard/chauffeur");
-            }if(response.user.role == "admin"){
+            if (response.user.role == "chauffeur") {
+                navigate("/dashboard/chauffeur");
+            } else if (response.user.role == "admin") {
                 navigate("/dashboard/admin")
             }
 
-             
+
 
         } catch (err) {
             setError(
